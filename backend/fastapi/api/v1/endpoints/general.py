@@ -196,6 +196,7 @@ async def get_combined_data(
                 "sales_total": sales.sales_total,
                 "card_itpv": sales.card_itpv,
                 "card_refund": sales.card_refund,
+                "itpv_minus_refund": sales.itpv_minus_refund,
                 "card_kiwi": sales.card_kiwi,
                 "transfer_amt": sales.transfer_amt,
                 "card_total": sales.card_total,
