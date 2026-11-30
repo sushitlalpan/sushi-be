@@ -63,7 +63,7 @@ class SalesBase(BaseModel):
         ge=0,
         description="Amount refunded to cards"
     )
-    
+
     card_kiwi: Decimal = Field(
         ...,
         decimal_places=2,
@@ -300,6 +300,11 @@ class SalesRead(SalesBase):
     )
     
     # Calculated fields
+    itpv_minus_refund: Decimal = Field(
+        ...,
+        description="Calculated ITPV amount after card refunds"
+    )
+
     card_total: Decimal = Field(
         ...,
         description="Calculated card total (card_kiwi + transfer_amt)"
@@ -373,6 +378,7 @@ class SalesRead(SalesBase):
                 "sales_total": "1250.50",
                 "card_itpv": "800.00",
                 "card_refund": "25.00",
+                "itpv_minus_refund": "775.00",
                 "card_kiwi": "300.00",
                 "transfer_amt": "50.00",
                 "card_total": "350.00",

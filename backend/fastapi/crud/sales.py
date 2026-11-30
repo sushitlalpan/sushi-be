@@ -765,6 +765,7 @@ def get_sales_with_details(db: Session, sales_id: UUID) -> Optional[Dict[str, An
         "sales_total": sales.sales_total,
         "card_itpv": sales.card_itpv,
         "card_refund": sales.card_refund,
+        "itpv_minus_refund": sales.itpv_minus_refund,
         "card_kiwi": sales.card_kiwi,
         "transfer_amt": sales.transfer_amt,
         "card_total": sales.card_total,

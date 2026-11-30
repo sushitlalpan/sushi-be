@@ -26,6 +26,12 @@ Adds `create_user`, `last_updated_at` and `last_updated_user` audit columns to s
 - Also adds `create_user` only (not exposed in API responses) to branches, users, and admins; records created by the startup seed or bootstrap endpoint are stamped `system`
 - Rollback: `PYTHONPATH=. python migrations/add_audit_fields.py rollback`
 
+### 5. add_itpv_minus_refund
+Adds the calculated `itpv_minus_refund` column to sales (`card_itpv - card_refund`).
+- Run `python run_migration.py add_itpv_minus_refund` to add the column.
+- Run `python scripts/backfill_itpv_minus_refund.py` to populate existing sales records.
+- Use `python scripts/backfill_itpv_minus_refund.py --dry-run` to preview the backfill.
+
 ## Running Migrations in Production (Railway)
 
 ### Option 1: Using Migration Runner (Recommended)
@@ -38,6 +44,8 @@ python run_migration.py add_review_fields
 python run_migration.py add_soft_delete
 python run_migration.py add_branch_timestamps
 python run_migration.py add_audit_fields
+python run_migration.py add_itpv_minus_refund
+python scripts/backfill_itpv_minus_refund.py
 ```
 
 ### Option 2: Manual Migration
@@ -50,6 +58,8 @@ PYTHONPATH=/app python migrations/add_review_fields.py
 PYTHONPATH=/app python migrations/add_soft_delete.py
 PYTHONPATH=/app python migrations/add_branch_timestamps.py
 PYTHONPATH=/app python migrations/add_audit_fields.py
+PYTHONPATH=/app python migrations/add_itpv_minus_refund.py
+PYTHONPATH=/app python scripts/backfill_itpv_minus_refund.py
 ```
 
 ## Creating New Migrations

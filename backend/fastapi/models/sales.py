@@ -38,6 +38,7 @@ class Sales(Base):
         Card payment tracking:
         card_itpv: Card amount according to ITPV system
         card_refund: Amount refunded to cards
+        itpv_minus_refund: ITPV amount after card refunds
         card_kiwi: Amount paid by card using Kiwi terminal
         transfer_amt: Amount paid via bank transfer
         card_total: Calculated total (card_kiwi + transfer_amt)
@@ -131,6 +132,13 @@ class Sales(Base):
         nullable=False,
         default=Decimal("0.00"),
         doc="Amount refunded to cards"
+    )
+
+    itpv_minus_refund = Column(
+        Numeric(precision=12, scale=2),
+        nullable=False,
+        default=Decimal("0.00"),
+        doc="Calculated ITPV amount after card refunds"
     )
     
     card_kiwi = Column(
@@ -339,6 +347,7 @@ class Sales(Base):
         """
         # Calculate card total (card_itpv and card_refund are tracked separately)
         self.card_total = self.card_kiwi + self.transfer_amt
+        self.itpv_minus_refund = self.card_itpv - self.card_refund
         
         # Calculate cash total
         self.cash_total = self.cash_amt - self.cash_refund
